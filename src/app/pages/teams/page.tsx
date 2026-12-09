@@ -14,15 +14,21 @@ export default function TeamPage() {
   const [selectedTenure, setSelectedTenure] = useState("2026/27");
 
   useEffect(() => {
-    fetch(`/assets/team/${selectedTenure.replace("/", "-")}/data.json`)
-      .then((res) => res.json())
-      .then((json: Team[]) => setTeams(json))
-      .catch((err) => console.error("Failed to load teams:", err));
-  }, [selectedTenure]);
+  const folder =
+    selectedTenure === "founding"
+      ? "founding-committee"
+      : selectedTenure.replace("/", "-");
 
-  const filteredTeam = teams.filter(
-    (member) => member.tenure === selectedTenure
-  );
+  fetch(`/assets/team/${folder}/data.json`)
+    .then((res) => res.json())
+    .then((json: Team[]) => setTeams(json))
+    .catch((err) => console.error("Failed to load teams:", err));
+}, [selectedTenure]);
+
+  const filteredTeam =
+  selectedTenure === "founding"
+    ? teams
+    : teams.filter((member) => member.tenure === selectedTenure);
 
   return (
     <section className="bg-pink-50 py-10 px-4 min-h-screen">
@@ -44,6 +50,7 @@ export default function TeamPage() {
             <option value="2024/25">Tenure 2024/25</option>
             <option value="2025/26">Tenure 2025/26</option>
             <option value="2026/27">Tenure 2026/27</option>
+            <option value="founding">Founding Committee</option>
           </select>
         </div>
       </div>
