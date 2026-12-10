@@ -41,6 +41,12 @@ const Navbar = () => {
 
           {/* Desktop Links */}
           <div className="hidden md:flex space-x-6 text-[#333333] text-base font-medium">
+           <Link
+             href="/"
+             className="hover:text-[#DD47A3] transition"
+            >
+          Home
+          </Link>
             <a
               href="#events"
               onClick={(e) => scrollTo(e, "#events")}
@@ -88,6 +94,13 @@ const Navbar = () => {
       {/* Mobile Menu */}
       {isOpen && (
         <div className="md:hidden px-4 pb-4 space-y-2 bg-white shadow text-[#333333] text-base">
+          <Link
+           href="/"
+           onClick={() => setIsOpen(false)}
+           className="block hover:text-[#DD47A3] transition"
+           >
+      Home
+      </Link>
           <a
             href="#events"
             onClick={(e) => scrollTo(e, "#events")}
